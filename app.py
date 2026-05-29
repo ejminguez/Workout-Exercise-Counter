@@ -136,6 +136,15 @@ input_source = st.sidebar.radio(
     ["Live Webcam", "Upload Video File"]
 )
 
+detection_size = st.sidebar.slider(
+    "Detection Size",
+    min_value=256,
+    max_value=768,
+    value=512,
+    step=128,
+    help="Lower values run faster. Higher values may improve pose detection accuracy."
+)
+
 # Render specific parameters based on selection
 uploaded_file = None
 webcam_device = 0
@@ -299,7 +308,7 @@ if st.session_state.running:
                     frame = cv2.flip(frame, 1)
                 
                 # Run landmarks tracking & skeletal mapping annotations
-                frame = estimator.find_pose(frame, draw=True)
+                frame = estimator.find_pose(frame, draw=True, detection_size=detection_size)
                 landmarks = estimator.get_landmarks(frame)
                 
                 # Track and count current exercise

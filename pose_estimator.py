@@ -44,12 +44,12 @@ class PoseEstimator:
         self.results = None
         self._timestamp_ms = int(time.time() * 1000)
 
-    def find_pose(self, img, draw=True):
+    def find_pose(self, img, draw=True, detection_size=DETECTION_SIZE):
         """
         Processes the input image to find pose landmarks and draws the skeleton connections.
         """
         img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-        detection_frame = cv2.resize(img_rgb, (DETECTION_SIZE, DETECTION_SIZE), interpolation=cv2.INTER_AREA)
+        detection_frame = cv2.resize(img_rgb, (detection_size, detection_size), interpolation=cv2.INTER_AREA)
         mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=detection_frame)
         self._timestamp_ms += 33
         self.results = self.pose.detect_for_video(mp_image, self._timestamp_ms)
